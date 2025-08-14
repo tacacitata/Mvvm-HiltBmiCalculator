@@ -1,0 +1,30 @@
+package project.android.bmicalculator.view
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import project.android.bmicalculator.databinding.BottomSheetInfoBinding
+
+class InfoBottomSheetFragment : BottomSheetDialogFragment() {
+
+    private var _binding: BottomSheetInfoBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        // Inflate layout untuk bottom sheet ini menggunakan ViewBinding
+        _binding = BottomSheetInfoBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        // Hindari memory leak dengan membersihkan binding
+        _binding = null
+    }
+}
